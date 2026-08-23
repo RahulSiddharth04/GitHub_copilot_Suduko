@@ -1,0 +1,379 @@
+:root {
+  --bg: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #eef3f8;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #cbd5e1;
+  --strong-border: #334155;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --danger-bg: #fee2e2;
+  --danger-text: #b91c1c;
+  --success-bg: #dcfce7;
+  --success-text: #166534;
+  --hint-bg: #fef3c7;
+  --hint-text: #92400e;
+  --box-a: #f8fafc;
+  --box-b: #e8f0ff;
+  --shadow: 0 12px 35px rgba(15, 23, 42, 0.09);
+}
+
+body.dark-mode {
+  --bg: #0f172a;
+  --surface: #172033;
+  --surface-muted: #1e293b;
+  --text: #f8fafc;
+  --muted: #cbd5e1;
+  --border: #475569;
+  --strong-border: #94a3b8;
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --danger-bg: #4c1d1d;
+  --danger-text: #fecaca;
+  --success-bg: #16351f;
+  --success-text: #bbf7d0;
+  --hint-bg: #4a3a13;
+  --hint-text: #fde68a;
+  --box-a: #172033;
+  --box-b: #24324a;
+  --shadow: 0 12px 35px rgba(0, 0, 0, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+button,
+select,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  width: min(100% - 24px, 900px);
+  margin: 0 auto;
+  padding: 28px 0 48px;
+}
+
+.header,
+.section-heading,
+.toolbar,
+.controls,
+.dialog-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h1,
+h2 {
+  margin: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 7vw, 3rem);
+}
+
+h2 {
+  font-size: 1.35rem;
+}
+
+.game-card,
+.leaderboard-card {
+  margin-top: 22px;
+  padding: clamp(18px, 4vw, 30px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+}
+
+.toolbar {
+  margin-bottom: 22px;
+}
+
+.setting {
+  display: grid;
+  gap: 6px;
+  text-align: left;
+}
+
+.setting label {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+select {
+  min-width: 130px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.stats {
+  display: flex;
+  gap: 18px;
+  color: var(--muted);
+}
+
+.stats strong {
+  color: var(--text);
+  margin-left: 4px;
+}
+
+.sudoku-board {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  width: min(88vw, 540px);
+  aspect-ratio: 1;
+  margin: 0 auto 22px;
+  border: 3px solid var(--strong-border);
+  background: var(--box-a);
+}
+
+.sudoku-cell {
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: var(--box-a);
+  color: var(--text);
+  text-align: center;
+  font-size: clamp(1rem, 4vw, 1.7rem);
+  font-weight: 600;
+  outline: none;
+}
+
+.sudoku-cell:nth-child(n + 1):nth-child(-n + 3),
+.sudoku-cell:nth-child(n + 7):nth-child(-n + 9),
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 21),
+.sudoku-cell:nth-child(n + 25):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 37):nth-child(-n + 39),
+.sudoku-cell:nth-child(n + 43):nth-child(-n + 45),
+.sudoku-cell:nth-child(n + 55):nth-child(-n + 57),
+.sudoku-cell:nth-child(n + 61):nth-child(-n + 63),
+.sudoku-cell:nth-child(n + 73):nth-child(-n + 75),
+.sudoku-cell:nth-child(n + 79):nth-child(-n + 81) {
+  background: var(--box-b);
+}
+
+.sudoku-cell:focus {
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
+.sudoku-cell.prefilled {
+  background: var(--surface-muted);
+  font-weight: 800;
+}
+
+.sudoku-cell.hinted {
+  background: var(--hint-bg);
+  color: var(--hint-text);
+  font-weight: 900;
+}
+
+.sudoku-cell.incorrect {
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.sudoku-cell:nth-child(3n) {
+  border-right: 3px solid var(--strong-border);
+}
+
+.sudoku-cell:nth-child(9n) {
+  border-right: 0;
+}
+
+.sudoku-cell:nth-child(n + 19):nth-child(-n + 27),
+.sudoku-cell:nth-child(n + 46):nth-child(-n + 54) {
+  border-bottom: 3px solid var(--strong-border);
+}
+
+.controls {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+button {
+  min-height: 42px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 750;
+}
+
+button:hover {
+  background: var(--accent-hover);
+}
+
+.secondary-button,
+.text-button {
+  background: var(--surface-muted);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+
+.secondary-button:hover,
+.text-button:hover {
+  background: var(--surface);
+}
+
+.text-button {
+  min-height: auto;
+  padding: 7px 10px;
+  font-size: 0.85rem;
+}
+
+.message {
+  min-height: 24px;
+  margin: 18px 0 0;
+  font-weight: 650;
+}
+
+.message.info {
+  color: var(--muted);
+}
+
+.message.success {
+  color: var(--success-text);
+}
+
+.message.error {
+  color: var(--danger-text);
+}
+
+.leaderboard-card {
+  text-align: left;
+}
+
+.section-heading {
+  margin-bottom: 16px;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 11px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+dialog {
+  width: min(92vw, 420px);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 0;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.dialog-card {
+  display: grid;
+  gap: 14px;
+  padding: 24px;
+}
+
+.dialog-card input {
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    padding-top: 18px;
+  }
+
+  .header,
+  .toolbar {
+    align-items: flex-start;
+  }
+
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .stats {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .game-card,
+  .leaderboard-card {
+    border-radius: 14px;
+  }
+
+  .sudoku-board {
+    width: min(94vw, 520px);
+  }
+
+  .controls button {
+    flex: 1 1 130px;
+  }
+}

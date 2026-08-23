@@ -1,0 +1,65 @@
+{
+  "project": "GitHub Copilot - Sudoku Refactoring Project",
+  "prompts": [
+    {
+      "id": 1,
+      "milestone": "Initial Project Analysis",
+      "filename": "01_initial_analysis.png",
+      "prompt": "Analyze this Sudoku project. Do not modify any files yet. Tell me: 1. What files are in the project? 2. How does the Sudoku generation work? 3. How does the Flask application work? 4. What features are currently implemented? 5. What features are still missing?"
+    },
+    {
+      "id": 2,
+      "milestone": "Testing Framework Setup",
+      "filename": "02_copilot_testing_framework.png",
+      "prompt": "Review this Flask Sudoku project and help me establish a pytest testing framework.\n\nRequirements:\n- Do not remove existing functionality.\n- Keep the tests modular.\n- Add tests for Sudoku logic and Flask routes.\n- Explain what files should be created or changed before making changes.\n- Make sure the test suite can be run with pytest -q."
+    },
+    {
+      "id": 3,
+      "milestone": "Unique Solution",
+      "filename": "03_copilot_unique_solution.png",
+      "prompt": "Review the Sudoku generation algorithm.\n\nI need every generated Sudoku puzzle to have exactly one valid solution.\n\nExplain how we can verify uniqueness using a solution-counting or backtracking approach. Then implement the change while keeping the Sudoku logic modular and testable.\n\nAlso add a pytest test proving that generated puzzles have exactly one solution."
+    },
+    {
+      "id": 4,
+      "milestone": "Difficulty Levels",
+      "filename": "04_copilot_difficulty.png",
+      "prompt": "Add Easy, Medium, and Hard difficulty levels to the Sudoku game.\n\nThe difficulty must change the number of prefilled cells while ensuring that every generated puzzle still has exactly one solution.\n\nDo not duplicate the puzzle-generation logic.\nAdd appropriate tests."
+    },
+    {
+      "id": 5,
+      "milestone": "Hint Feature",
+      "filename": "05_copilot_hint.png",
+      "prompt": "Implement the Sudoku Hint feature.\n\nWhen the user clicks Hint:\n1. Select an empty editable cell.\n2. Fill the correct value from the solution.\n3. Lock that cell so the user cannot edit it.\n4. Increment the hint counter.\n5. Give the user visual feedback.\n\nKeep the existing architecture and avoid duplicating logic."
+    },
+    {
+      "id": 6,
+      "milestone": "Check Puzzle",
+      "filename": "06_copilot_check.png",
+      "prompt": "Implement the Check Puzzle feature.\n\nThe button should compare the user's entered values against the solution and highlight incorrect entries without revealing the complete solution.\n\nIt should also detect when the puzzle has been completely solved."
+    },
+    {
+      "id": 7,
+      "milestone": "Top 10 Leaderboard and localStorage",
+      "filename": "07_copilot_localstorage.png",
+      "prompt": "Implement a persistent Top 10 Sudoku leaderboard using browser localStorage.\n\nEach score should store:\n- player name\n- completion time\n- difficulty\n- number of hints\n\nSort the leaderboard by completion time and retain only the top 10 scores.\n\nMake sure the scores remain available after the browser page is refreshed."
+    },
+    {
+      "id": 8,
+      "milestone": "3x3 Box Styling",
+      "filename": "08_copilot_3x3_styling.png",
+      "prompt": "Improve the Sudoku board styling.\n\nRequirements:\n- Clearly distinguish the nine 3x3 Sudoku boxes using alternating backgrounds.\n- Keep the numbers readable.\n- Make the styling work in both light and dark modes.\n- Keep the board responsive on mobile devices.\n- Do not change the Sudoku game logic."
+    },
+    {
+      "id": 9,
+      "milestone": "Dark Mode and Responsive Design",
+      "filename": "09_copilot_dark_mode.png",
+      "prompt": "Improve the Sudoku interface with a responsive light and dark mode.\n\nRequirements:\n- Desktop and mobile support\n- Readable text and buttons\n- Good contrast\n- Sudoku 3x3 boxes remain visually distinguishable\n- Preserve existing game functionality\n- Persist the dark-mode preference using localStorage"
+    },
+    {
+      "id": 10,
+      "milestone": "Final Project Review",
+      "filename": "10_copilot_final_review.png",
+      "prompt": "Review the current Sudoku project against its requirements.\n\nCheck:\n- Sudoku generation\n- unique solution\n- difficulty\n- hint\n- check functionality\n- timer\n- leaderboard\n- localStorage persistence\n- dark mode\n- responsive design\n- 3x3 styling\n- tests\n\nDo not make changes yet. Identify anything that appears incomplete or risky."
+    }
+  ]
+}

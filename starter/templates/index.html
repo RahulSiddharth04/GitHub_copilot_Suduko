@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Responsive Sudoku puzzle game">
+  <title>Sudoku Game</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Classic puzzle</p>
+        <h1>Sudoku</h1>
+      </div>
+      <button id="theme-toggle" class="secondary-button" type="button" aria-label="Toggle dark mode">
+        Dark mode
+      </button>
+    </header>
+
+    <section class="game-card" aria-labelledby="game-heading">
+      <div class="toolbar">
+        <div class="setting">
+          <label for="difficulty">Difficulty</label>
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium" selected>Medium</option>
+            <option value="hard">Hard</option>
+          </select>
+        </div>
+
+        <div class="stats" aria-live="polite">
+          <span>Time <strong id="timer">00:00</strong></span>
+          <span>Hints <strong id="hint-count">0</strong></span>
+        </div>
+      </div>
+
+      <div id="game-heading" class="sr-only">Sudoku puzzle board</div>
+      <div id="sudoku-board" class="sudoku-board" role="grid" aria-label="Sudoku board"></div>
+
+      <div class="controls">
+        <button id="new-game" type="button">New Game</button>
+        <button id="hint-button" type="button">Hint</button>
+        <button id="check-solution" type="button">Check Puzzle</button>
+      </div>
+
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="leaderboard-card" aria-labelledby="leaderboard-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Personal bests</p>
+          <h2 id="leaderboard-title">Top 10 Scores</h2>
+        </div>
+        <button id="clear-scores" class="text-button" type="button">Clear scores</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Player</th>
+              <th scope="col">Time</th>
+              <th scope="col">Difficulty</th>
+              <th scope="col">Hints</th>
+            </tr>
+          </thead>
+          <tbody id="scores-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="name-dialog">
+    <form method="dialog" id="score-form" class="dialog-card">
+      <h2>Puzzle complete!</h2>
+      <p id="completion-summary"></p>
+      <label for="player-name">Your name</label>
+      <input id="player-name" name="player-name" maxlength="30" autocomplete="name" required>
+      <div class="dialog-actions">
+        <button value="cancel" class="secondary-button" type="submit">Skip</button>
+        <button value="save" type="submit">Save score</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>
